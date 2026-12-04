@@ -14,22 +14,26 @@ const queue = (name, wait) => {
   })
 }
 
-queue("John", 1500)
-  .then((result) => {
-    console.log(result)
-    queue("Ed", 2000)
-      .then((result1) => {
-        console.log(result1)
-        queue("Jane", 500)
-          .then((resul2) => console.log(resul2))
-          .catch(err => {
-            console.log(err)
-          })
-      })
-      .catch(err => {
-        console.log(err)
-      })
-  })
-  .catch(err => {
+const startQueue = async () => {
+  try {
+    console.time("John")
+    const john = await queue("John", 1500)
+    console.timeEnd("John")
+    console.log(john)
+
+    console.time("Ed")
+    const ed = await queue("Ed", 2000)
+    console.timeEnd("Ed")
+    console.log(ed)
+
+    console.time("Jane")
+    const jane = await queue("Jane", 500)
+    console.timeEnd("Jane")
+    console.log(jane)
+
+  } catch (err) {
     console.log(err)
-  })
+  }
+}
+
+startQueue()
