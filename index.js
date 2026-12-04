@@ -9,15 +9,27 @@ const queue = (name, wait) => {
     }
 
     setTimeout(() => {
-      console.log(name)
       resolve(name)
     }, wait)
   })
 }
 
 queue("John", 1500)
-  .then(queue("Ed", 2000))
-  .then(queue("Jane", 500))
+  .then((result) => {
+    console.log(result)
+    queue("Ed", 2000)
+      .then((result1) => {
+        console.log(result1)
+        queue("Jane", 500)
+          .then((resul2) => console.log(resul2))
+          .catch(err => {
+            console.log(err)
+          })
+      })
+      .catch(err => {
+        console.log(err)
+      })
+  })
   .catch(err => {
     console.log(err)
   })
