@@ -3,7 +3,7 @@ const queue = (name, wait) => {
     if (!name || typeof name !== "string") {
       reject("Name is'nt valid!")
       return
-    } else if (typeof name !== "number" && wait < 0) {
+    } else if (typeof wait !== "number" && wait < 0) {
       reject("Only valid waiting time!")
       return
     }
